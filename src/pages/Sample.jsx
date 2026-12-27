@@ -51,9 +51,18 @@ const Sample = () => {
     }
 
     return (
-        <div>
-           <button onClick={() => seedConfessions(120)}>Generate Confession</button>
-        </div>
+        <main className="sample-page">
+            <section className="page-panel">
+                <p className="page-eyebrow">Development tools</p>
+                <h1 className="page-title">Fill the wall.</h1>
+                <p className="page-description">
+                    Add sample confessions to preview how the wall looks with more voices.
+                </p>
+                <button className="btn" onClick={() => seedConfessions(120)}>
+                    Generate sample confessions
+                </button>
+            </section>
+        </main>
     );
 };
 

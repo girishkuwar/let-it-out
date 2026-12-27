@@ -1,45 +1,31 @@
 @import "tailwindcss";
 
-/* Base variables for light theme */
-
-
 :root {
-  --bg-color: #d5d4d4;
-  --text-color: #222;
-  --nav-bg: #bfbfbf;
-  --nav-border: #ddd;
-  --link-color: #3399ff;
-  --card-bg: #e3e3e3;
-  --tag-color: #666;
-  --footer-color: #999;
-  --btn-bg: #007bff;
-  --btn-color: white;
-  --btn-secondary-bg: #eee;
-  --btn-secondary-color: #333;
-  --note-color: #555;
-}
-
-/* Dark theme overrides */
-[data-theme="dark"] {
-  --bg-color: #121212;
-  --text-color: #eee;
-  --nav-bg: #222;
-  --nav-border: #444;
-  --link-color: #66aaff;
-  --card-bg: #1e1e1e;
-  --tag-color: #aaa;
-  --footer-color: #888;
-  --btn-bg: #3399ff;
-  --btn-color: white;
-  --btn-secondary-bg: #444;
-  --btn-secondary-color: #ccc;
-  --note-color: #aaa;
+  color-scheme: dark;
+  --bg-color: #050505;
+  --text-color: #f1deda;
+  --nav-bg: #090909;
+  --nav-border: rgb(255 255 255 / 8%);
+  --link-color: #e3c8c2;
+  --card-bg: #111010;
+  --tag-color: #a99a96;
+  --footer-color: #827875;
+  --btn-bg: #d7b4ab;
+  --btn-color: #171110;
+  --btn-secondary-bg: #1d1918;
+  --btn-secondary-color: #ded0cc;
+  --note-color: #a99a96;
 }
 
 /* Apply colors */
 body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
   background: var(--bg-color);
   color: var(--text-color);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 .app {
@@ -47,52 +33,6 @@ body {
   display: flex;
   flex-direction: column;
   background: var(--bg-color);
-}
-
-.nav {
-  background: var(--nav-bg);
-  border-bottom: 1px solid var(--nav-border);
-  padding: 10px 0;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 15px;
-}
-
-.logo {
-  font-weight: bold;
-  font-size: 1.5rem;
-  text-decoration: none;
-  color: var(--text-color);
-}
-
-.nav-links a,
-.btn-toggle {
-  margin-left: 15px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  color: var(--link-color);
-  font-weight: 600;
-  font-size: 1rem;
-  text-decoration: none;
-  padding: 6px 10px;
-  border-radius: 4px;
-  transition: background-color 0.2s ease;
-}
-
-.nav-links a:hover,
-.btn-toggle:hover {
-  background-color: var(--btn-bg);
-  color: var(--btn-color);
 }
 
 h1 {
@@ -197,4 +137,122 @@ h1 {
 .empty-msg {
   color: var(--tag-color);
   font-style: italic;
+}
+
+.footer {
+  background: #080808;
+}
+
+.write-page,
+.sample-page {
+  width: min(100% - 40px, 700px);
+  margin: auto;
+  padding: clamp(42px, 8vh, 88px) 0;
+}
+
+.page-panel {
+  padding: clamp(24px, 5vw, 44px);
+  border: 1px solid rgb(255 255 255 / 9%);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #151211, #0c0b0b 70%);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 35%);
+}
+
+.page-eyebrow {
+  margin: 0 0 12px;
+  color: #b89b94;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.page-title {
+  margin: 0;
+  color: #f3ded9;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.page-description {
+  margin: 14px 0 28px;
+  color: #a99a96;
+  line-height: 1.7;
+}
+
+.form {
+  gap: 14px;
+}
+
+.textarea,
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 15px 16px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 12px;
+  background: #090909;
+  color: #f1deda;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.textarea:focus,
+.input:focus {
+  border-color: rgb(215 180 171 / 65%);
+  box-shadow: 0 0 0 3px rgb(215 180 171 / 10%);
+}
+
+.textarea::placeholder,
+.input::placeholder {
+  color: #716764;
+}
+
+.form-actions {
+  margin-top: 4px;
+}
+
+.btn {
+  min-height: 46px;
+  border-radius: 999px;
+  background: #e4c8c0;
+  color: #171110;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #f0d9d2;
+}
+
+.btn-secondary {
+  border: 1px solid rgb(255 255 255 / 12%);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #292120;
+  color: #f1deda;
+}
+
+.note {
+  margin-top: 20px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .write-page,
+  .sample-page {
+    width: min(100% - 28px, 700px);
+    padding: 34px 0;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .btn-secondary {
+    flex-grow: 1;
+  }
 }

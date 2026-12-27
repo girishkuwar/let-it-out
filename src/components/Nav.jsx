@@ -1,8 +1,7 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import './Nav.css'; // Import the styles
+import './Nav.css';
 
-function Nav({ isDark, toggleDark }) {
+function Nav() {
   return (
     <nav className="nav">
       <div className="container nav-container">
@@ -11,16 +10,7 @@ function Nav({ isDark, toggleDark }) {
         <div className="nav-links">
           <Link to="/write" className="btn-link">Write</Link>
           <Link to="/random" className="btn-link">Random</Link>
-
         </div>
-        <input
-          className="tglmode"
-          type="checkbox"
-          id="dark-mode"
-          checked={isDark}
-          onChange={toggleDark}
-        />
-        <label htmlFor="dark-mode" className="toggle-label"></label>
       </div>
     </nav>
   );

@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
 import Nav from "./components/Nav";
 import HomePage from "./pages/HomePage";
@@ -9,26 +8,10 @@ import Sample from "./pages/Sample";
 
 
 export default function App() {
-  const [isDark, setIsDark] = useState(() => {
-    const stored = localStorage.getItem("darkMode");
-    return stored === "true";
-  });
-
-  useEffect(() => {
-    if (isDark) {
-      document.documentElement.setAttribute("data-theme", "dark");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
-    localStorage.setItem("darkMode", isDark.toString());
-  }, [isDark]);
-
-  const toggleDark = () => setIsDark(!isDark);
-
   return (
     <Router>
       <div className="app">
-        <Nav isDark={isDark} toggleDark={toggleDark} />
+        <Nav />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/write" element={<WriteConfession />} />

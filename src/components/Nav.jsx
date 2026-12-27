@@ -9,7 +9,7 @@ function Nav() {
 
         <div className="nav-links">
           <Link to="/write" className="btn-link">Write</Link>
-          <Link to="/random" className="btn-link">Random</Link>
+          {/* <Link to="/random" className="btn-link">Random</Link> */}
         </div>
       </div>
     </nav>

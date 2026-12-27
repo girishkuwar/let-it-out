@@ -9,7 +9,7 @@
 .confession-stage {
     position: relative;
     width: 100%;
-    min-height: max(78svh, calc(78svh + var(--extra-height, 0px)));
+    min-height: clamp(420px, calc(100svh - 250px), 760px);
     overflow: hidden;
     isolation: isolate;
     background:
@@ -62,14 +62,64 @@
     animation: sparkle-glow 5s ease-in-out infinite;
 }
 
-.confession-loader,
-.confession-end {
-    min-height: 30px;
-    margin: 0;
-    padding: 8px 16px 16px;
+.confession-controls {
+    display: flex;
+    min-height: 108px;
+    padding: 14px 16px 22px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
     background: #050505;
+}
+
+.confession-refresh {
+    display: inline-flex;
+    min-height: 44px;
+    padding: 0 20px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid rgb(241 222 218 / 22%);
+    border-radius: 999px;
+    background: rgb(241 222 218 / 7%);
+    color: #f1deda;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.confession-refresh:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: rgb(241 222 218 / 42%);
+    background: rgb(241 222 218 / 12%);
+}
+
+.confession-refresh:focus-visible {
+    outline: 2px solid #e4c8c0;
+    outline-offset: 3px;
+}
+
+.confession-refresh:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.refresh-icon {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.refresh-icon.is-refreshing {
+    animation: refresh-spin 900ms linear infinite;
+}
+
+.confession-hint {
+    margin: 9px 0 0;
     color: rgb(241 222 218 / 48%);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     text-align: center;
 }
 
@@ -113,9 +163,15 @@
     }
 }
 
+@keyframes refresh-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
 @media (max-width: 640px) {
     .confession-stage {
-        min-height: max(82svh, calc(82svh + var(--extra-height, 0px)));
+        min-height: clamp(400px, calc(100svh - 225px), 720px);
     }
 
     .floating-confession {
@@ -127,10 +183,15 @@
         right: 7%;
         bottom: 6%;
     }
+
+    .confession-controls {
+        min-height: 100px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .floating-confession,
+    .refresh-icon.is-refreshing,
     .confession-sparkle {
         animation: none;
         opacity: 0.75;
